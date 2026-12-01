@@ -15,7 +15,7 @@ Release 1.2.0 carries the Raspberry Pi Zero W and Raspberry Pi 5 images and Astr
 | Seestar (relays, station profile) | Yes | Yes | **Partly:** automatic switching to and from another telescope (about 40 s) with notifications. Bridge `scan_iscope` probe and station mode: no |
 | DWARF (relays, operation state) | Yes | Yes | **Partly:** manufacturer-app discovery observed. Operation-state reading during a capture: no |
 | ZWO Wi-Fi mounts (TCP 4030) | Yes (read-only identification, relay, protection) | Yes | **Partly:** model read through the relay. Control, guiding, automatic switching: no |
-| SynScan Wi-Fi mounts (UDP 11880) | Yes | Yes | **Partly:** AZ-GTiX linked without any action at boot, with its own address, the PlanAstro app linked through the bridge for three hours (one Wi-Fi drop, back by itself in about 11 s), and the relay alone cut for 10 s three times without losing the mount Wi-Fi. Other models: no |
+| SynScan Wi-Fi mounts (UDP 11880) | Yes | Yes | **Partly:** AZ-GTiX linked without any action at boot, with its own address, the OmnAstro app linked through the bridge for three hours (one Wi-Fi drop, back by itself in about 11 s), and the relay alone cut for 10 s three times without losing the mount Wi-Fi. Other models: no |
 | Celestron NexStar over USB serial (TCP relay) | Yes | Pseudo-terminal tests | No |
 | USB cameras over Alpaca (ZWO ASI) | Yes | Yes | **Partly:** ASI220MM Mini with the SDK 1.42 downloaded on request: driver installed from Setup and from the web interface, 1920 × 1080 16-bit image received through Alpaca, gain applied. Earlier, through a hub: full frame failed with USB resets |
 | USB cameras (UVC, gPhoto) | Yes | Yes | No |
