@@ -51,7 +51,7 @@ def manifest_2(entries, catalog):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('entries', nargs='+', type=entry, help='TARGET=FILE, e.g. pi-zero-w=dist/astro-bridge-1.2.0-alpine-armhf-standard.img.xz')
+    parser.add_argument('entries', nargs='+', type=entry, help='TARGET=FILE, e.g. pi-zero-w=dist/astro-bridge-1.3.0-alpine-armhf-standard.img.xz')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--output-2', type=Path, help='Also write astro-bridge-setup-manifest-2.json (format 2)')
     parser.add_argument('--drivers-catalog', type=Path, help='drivers-catalog.json published with the release')

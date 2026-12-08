@@ -5,9 +5,9 @@ These recipes assemble the Alpine Linux image for the Raspberry Pi 5: Astro Brid
 `build-public.py` builds the release image from public inputs only, all pinned by SHA-256: the application from the Core wheel pinned by `core.lock.json`, the official Alpine Raspberry Pi base image and signed Alpine packages from the official CDN (`public-inputs.json`). It needs Python 3.11+, xz, mtools and e2fsprogs and writes a regular file, never a disk:
 
 ```sh
-python3 raspberry/image/pi5/build-public.py --wheel build/core/astro_bridge_core-1.2.0-py3-none-any.whl \
+python3 raspberry/image/pi5/build-public.py --wheel build/core/astro_bridge_core-1.3.0-py3-none-any.whl \
   --core-lock core.lock.json --project raspberry --work build/pi5-work --output dist-pi5
-python3 tools/verify-image-content.py dist-pi5/astro-bridge-1.2.0-alpine-aarch64-pi5.img.xz
+python3 tools/verify-image-content.py dist-pi5/astro-bridge-1.3.0-alpine-aarch64-pi5.img.xz
 ```
 
 The manual `release-builds.yml` workflow runs the same commands. Alpine removes superseded package versions from its CDN: when a pinned package disappears, the build stops and `public-inputs.json` must be refreshed after review.

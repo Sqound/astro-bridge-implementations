@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "version": "1.2.0",
-  "source_sha256": "356680471c4faa9a387231d4b5c8e760997c10e6060cfd1fb84e7f821210c12a",
+  "version": "1.3.0",
+  "source_sha256": "ba3ea91195d4a8335775bf3e33cd8ccb577a070bd12b4415543579686e678e0c",
   "files": [
     ".gitattributes",
     ".github/actions/core-wheel/action.yml",

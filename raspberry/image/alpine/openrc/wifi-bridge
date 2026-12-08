@@ -2,7 +2,7 @@
 name="Astro Bridge"
 description="Smart telescope Wi-Fi appliance"
 command="/usr/bin/python3"
-command_args="-m wifi_bridge"
+command_args="-u -m wifi_bridge"
 directory="/var/lib/wifi-bridge/app"
 supervisor="supervise-daemon"
 respawn_delay=8

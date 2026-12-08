@@ -41,4 +41,12 @@ class NetworkBoot(unittest.TestCase):
   self.assertTrue(line.rstrip().endswith('|| :;;'))
   self.assertLess(service.index('--sysname-match=wlan0'),service.index('--sysname-match=eth0'))
   self.assertLess(service.index('--sysname-match=eth0'),service.rindex('udevadm settle'))
+ def test_usb_serial_adapters_present_at_boot_get_their_stable_links(self):
+  # Found reading the boot order (eudev starts late on the Pi 5), then seen on the bench: a cable left plugged in across a reboot had ttyUSB0 but no by-id link.
+  service=(HERE/'astro-target-udev').read_text()
+  line=next(l for l in service.splitlines() if '--subsystem-match=tty' in l)
+  for match in ("--action=add","--sysname-match='ttyUSB*'","--sysname-match='ttyACM*'"): self.assertIn(match,line)
+  self.assertTrue(line.rstrip().endswith('|| :'))
+  self.assertLess(service.index('udevadm control --reload'),service.index('--subsystem-match=tty'))
+  self.assertLess(service.index('--subsystem-match=tty'),service.rindex('udevadm settle'))
 if __name__=='__main__': unittest.main()

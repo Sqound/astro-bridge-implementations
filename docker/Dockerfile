@@ -9,7 +9,7 @@ ENV PYTHONPATH=/opt/astro-bridge PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 AS
 WORKDIR /opt/astro-bridge
 EXPOSE 8787
 HEALTHCHECK --interval=10s --timeout=3s --start-period=20s CMD python3 -c 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8787/",timeout=2).read()' || exit 1
-ENTRYPOINT ["python3", "-m", "wifi_bridge"]
+ENTRYPOINT ["python3", "-u", "-m", "wifi_bridge"]
 
 FROM common AS demo
 RUN install -d -m 0700 -o 10001 -g 10001 /var/lib/wifi-bridge

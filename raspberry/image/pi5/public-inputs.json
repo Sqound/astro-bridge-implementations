@@ -275,14 +275,14 @@
     "sha256": "44782ab8d5065c208f9427766aee5d1f9c42a3fb5024c4d6f1b8dc5621569811"
    },
    {
-    "name": "python3-3.14.10-r1.apk",
+    "name": "python3-3.14.10-r2.apk",
     "repository": "main",
-    "sha256": "980b5108e756f1aae298c041ef6bb229b655b7a5393b8c001f6bac8a03825429"
+    "sha256": "5b3b31cb75a51d0b4956d128f3d737be654740590c0262c4fbd6aae2dfb2afb4"
    },
    {
-    "name": "python3-pycache-pyc0-3.14.10-r1.apk",
+    "name": "python3-pycache-pyc0-3.14.10-r2.apk",
     "repository": "main",
-    "sha256": "7efec44a37bcb3c958b07f523de214da3ae0e8fb9c4e45cbc2709d7fae15a4a1"
+    "sha256": "6c9c1ec8d5be14c19e333a33a09839fc397a814822868661e886eaa5d94398de"
    },
    {
     "name": "readline-8.3.3-r1.apk",

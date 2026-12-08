@@ -2,6 +2,11 @@
 
 All notable changes to Astro Bridge Implementations. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.0 — 2026-12-09
+
+- Images, Docker and Setup carry Core 1.3.0 (SynScan stop on silence, on by default).
+- Setup: a circular loader turns beside "Scanning for media" while the removable drives are read.
+
 ## 1.2.0 — 2026-11-27
 
 ### Added

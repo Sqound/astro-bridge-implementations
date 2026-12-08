@@ -442,7 +442,7 @@
   function mediaResults() {
     const content = el("div", { id: "media-results" });
     if (state.mediaScan) {
-      content.append(el("div", { role: "status", "aria-live": "polite" }, el("p", {}, t("listing")), el("p", {}, t("listingDetail"))));
+      content.append(el("div", { class: "scan-state", role: "status", "aria-live": "polite" }, el("span", { class: "spinner large", "aria-hidden": "true" }), el("div", {}, el("p", {}, t("listing")), el("p", {}, t("listingDetail")))));
     } else if (state.mediaError) {
       const error = el("div", { role: "alert" }, callout("mediaError", "red"));
       if (state.mediaError.detail) error.append(el("details", { class: "error-details" }, el("summary", {}, t("technicalDetails")), el("p", {}, state.mediaError.detail)));

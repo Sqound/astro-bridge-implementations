@@ -27,5 +27,10 @@ start() {
             /sys/devices/*) udevadm trigger --action=add --subsystem-match=net --sysname-match=eth0 || :;;
         esac
     fi
+    # USB serial adapters plugged before boot (a mount's hand control cable) also
+    # appeared before udevd ran: without this replay /dev/serial/by-id and
+    # by-path are missing and a declared serial mount stays adapter_missing until
+    # the cable is unplugged and plugged again. Never blocks boot.
+    udevadm trigger --action=add --subsystem-match=tty --sysname-match='ttyUSB*' --sysname-match='ttyACM*' || :
     udevadm settle --timeout=10
 }
