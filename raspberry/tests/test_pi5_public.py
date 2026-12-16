@@ -56,6 +56,12 @@ class PublicInputsTests(unittest.TestCase):
         self.assertNotRegex(json.dumps(lock), r'(?i)zwo|asi_?camera|qhy|player_?one|atik|moravian')
         for prefix in ('chrony-', 'chrony-openrc-', 'libcap2-', 'libseccomp-'):
             self.assertTrue(any(name.startswith(prefix) for name in runtime), prefix)
+        # Bench 16/12/2026: without conntrack the link telemetry is blind (CONNTRACK_UNAVAILABLE).
+        for prefix in ('conntrack-tools-', 'libnetfilter_conntrack-', 'libnfnetlink-'):
+            self.assertTrue(any(name.startswith(prefix) for name in runtime), prefix)
+        # The kernel's regulatory.db comes with the read-only modloop; wireless-regdb cannot be
+        # extracted over it on the diskless image and would fail the whole runtime install.
+        self.assertFalse(any(name.startswith('wireless-regdb-') for name in runtime))
 
     def test_no_manufacturer_file_or_recipe_step_in_the_image_sources(self):
         """ZWO is a manufacturer like the others: nothing of it in the image or in how the image is built."""

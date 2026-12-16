@@ -20,19 +20,19 @@
     "sha256": "1bda7f36597a3f6d616b0c8bd25cd611299bf353ec5ee2ae102e97694885c2f1"
    },
    {
-    "name": "dbus-1.16.2-r2.apk",
+    "name": "dbus-1.16.6-r0.apk",
     "repository": "main",
-    "sha256": "b98536633c8e7529895760a2062ead47d6f2c88bff077e49846c75559bc0ba27"
+    "sha256": "239074113448cb690835be08b5d1e8e55905da7e7433a14ff9174897be6d9470"
    },
    {
-    "name": "dbus-daemon-launch-helper-1.16.2-r2.apk",
+    "name": "dbus-daemon-launch-helper-1.16.6-r0.apk",
     "repository": "main",
-    "sha256": "79cc6c63cce2ad0b04e51835459005c6be6f782f6212a2dfd7aa0c13519155c7"
+    "sha256": "5b2ec040e4289a9bb7f5f1d0b180c646f356ab0ba43ac91bc378e1434b75a3a7"
    },
    {
-    "name": "dbus-openrc-1.16.2-r2.apk",
+    "name": "dbus-openrc-1.16.6-r0.apk",
     "repository": "main",
-    "sha256": "db017cb4774937e2131da530e614c7447195202c6b977d01c16396d362d182c2"
+    "sha256": "67573ff2d54fa535bf8a28519db724d553155ea6fe4df81df9331bdbdcf58b72"
    },
    {
     "name": "dnsmasq-2.92_p2-r0.apk",
@@ -160,9 +160,9 @@
     "sha256": "cf19455af9c5c9dcd3915294d299f743553855519431bba38577b8c4a23c4373"
    },
    {
-    "name": "libffi-3.8.1-r0.apk",
+    "name": "libffi-3.8.3-r0.apk",
     "repository": "main",
-    "sha256": "f6f6de8c25f181e3c96ee9d1120880565d970a8bf5dd06acbcfb9f2df8159963"
+    "sha256": "14553e261afcc113fef929b8bc18daa00b6e3291feec774e8503843068ebe3fd"
    },
    {
     "name": "libgcc-15.2.0-r5.apk",
@@ -275,14 +275,14 @@
     "sha256": "44782ab8d5065c208f9427766aee5d1f9c42a3fb5024c4d6f1b8dc5621569811"
    },
    {
-    "name": "python3-3.14.10-r2.apk",
+    "name": "python3-3.14.11-r0.apk",
     "repository": "main",
-    "sha256": "5b3b31cb75a51d0b4956d128f3d737be654740590c0262c4fbd6aae2dfb2afb4"
+    "sha256": "430933ea0553f69f602f227f6784f80c3656277372b09db084c6a905dd403872"
    },
    {
-    "name": "python3-pycache-pyc0-3.14.10-r2.apk",
+    "name": "python3-pycache-pyc0-3.14.11-r0.apk",
     "repository": "main",
-    "sha256": "6c9c1ec8d5be14c19e333a33a09839fc397a814822868661e886eaa5d94398de"
+    "sha256": "d464278303936046ceeff9e568d37afee41e2cceb9ac52a57571f77e5ef95f56"
    },
    {
     "name": "readline-8.3.3-r1.apk",
@@ -290,9 +290,9 @@
     "sha256": "9f0ae0923c02b0d6aba62e9173542b65396ba3f0efefcbf087ea32f1120e7b34"
    },
    {
-    "name": "sqlite-libs-3.53.4-r0.apk",
+    "name": "sqlite-libs-3.54.1-r0.apk",
     "repository": "main",
-    "sha256": "b39d8d73c1208838a436f2d481ba605b52a095f8d6ff781556eafc81cd1a13e9"
+    "sha256": "eca7a0df6fcb81a895c2700bc862ee24ba96610f894eee9ba1ca2601473e07e9"
    },
    {
     "name": "udev-init-scripts-35-r1.apk",
@@ -310,9 +310,9 @@
     "sha256": "cd3f51d93848b40423d4a921e46e83c8029bc6c52dc35ad9015d14aa43f41201"
    },
    {
-    "name": "xz-libs-5.8.4-r0.apk",
+    "name": "xz-libs-5.8.5-r0.apk",
     "repository": "main",
-    "sha256": "9be375832e747afe14f98e400e8b55d8f6fde25e41663090c81600628daab093"
+    "sha256": "1aeb4822fb375c07d32d35170993a31a1c533b270ee6f408eb0c117b65782476"
    },
    {
     "name": "zstd-libs-1.6.0-r1.apk",
@@ -380,9 +380,39 @@
     "sha256": "e13be383f18b1fcfe895361d816ff7cfd2b3c265e442bb371c4a234b29b0e4a9"
    },
    {
-    "name": "libseccomp-2.6.1-r0.apk",
+    "name": "libseccomp-2.6.2-r0.apk",
     "repository": "main",
-    "sha256": "9a2a2a5ff3b17ca394a484a5905bceaa57c7d4d392079f07d68a03e44cdcdcd6"
+    "sha256": "767decea988a5946595473934c5568145a41741008205bf1b4952860dfc7a9c3"
+   },
+   {
+    "name": "conntrack-tools-1.4.9-r0.apk",
+    "repository": "main",
+    "sha256": "76bea2be51f1802fd11dc5d00e5bc401f5e3c59dc109ec49199688a91cea107e"
+   },
+   {
+    "name": "libnetfilter_conntrack-1.1.1-r0.apk",
+    "repository": "main",
+    "sha256": "2a2bd96b18554edd7bd2c06c0bbaf12dca8f8792fa49c352bbc77269080c78ef"
+   },
+   {
+    "name": "libnetfilter_cthelper-1.0.1-r2.apk",
+    "repository": "main",
+    "sha256": "0727d0f390add1e90ace763fb44be51a9628ce94feec8b8009597ff80870b134"
+   },
+   {
+    "name": "libnetfilter_cttimeout-1.0.1-r2.apk",
+    "repository": "main",
+    "sha256": "03e4c09545447ae12b61347e1f43da264a02dae2e9d790365332a876178d697a"
+   },
+   {
+    "name": "libnetfilter_queue-1.0.5-r2.apk",
+    "repository": "main",
+    "sha256": "5758951b9e502b413fbacf70ff13332aca5944a5c128304b918587a0cb17e58e"
+   },
+   {
+    "name": "libnfnetlink-1.0.2-r3.apk",
+    "repository": "main",
+    "sha256": "2408728fac11075e464568164c385a3434b756d71eee8edca36c41b64981215f"
    }
   ],
   "display": [

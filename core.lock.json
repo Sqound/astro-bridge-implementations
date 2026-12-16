@@ -1,11 +1,11 @@
 {
   "format": 1,
   "package": "astro-bridge-core",
-  "version": "1.3.0",
-  "asset": "astro_bridge_core-1.3.0-py3-none-any.whl",
-  "sha256": "a0ee8353c14649ac98058f115f7c871fa4115999605f5b0eb7d1a5ca28f050a2",
-  "url": "https://github.com/Sqound/astro-bridge-core/releases/download/v1.3.0/astro_bridge_core-1.3.0-py3-none-any.whl",
-  "source_asset": "astro_bridge_core-1.3.0.tar.gz",
-  "source_sha256": "937c890b6f2ec6a31f34d9edb3a3c25344f84c021d1411dfe1d49ddb1a7f771f",
-  "source_url": "https://github.com/Sqound/astro-bridge-core/releases/download/v1.3.0/astro_bridge_core-1.3.0.tar.gz"
+  "version": "1.4.0",
+  "asset": "astro_bridge_core-1.4.0-py3-none-any.whl",
+  "sha256": "7d10606bb10ee91053e00871e6c14a62d3593ad9df100d1b151a2cc4bbca47cf",
+  "url": "https://github.com/Sqound/astro-bridge-core/releases/download/v1.4.0/astro_bridge_core-1.4.0-py3-none-any.whl",
+  "source_asset": "astro_bridge_core-1.4.0.tar.gz",
+  "source_sha256": "5386f0b03d3171baa70e66dd92ba5c8f8c0778cc5af9599d16dd06908be42288",
+  "source_url": "https://github.com/Sqound/astro-bridge-core/releases/download/v1.4.0/astro_bridge_core-1.4.0.tar.gz"
 }

@@ -1,4 +1,4 @@
-import {clickUserControl} from "./browser-helpers.mjs";
+import {clickUserControl,showRoute} from "./browser-helpers.mjs";
 /** Guided HTTPS UI with real temporary helper effects; no OS/browser trust changes. */
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -31,7 +31,7 @@ try{
   browser=await chromium.launch({headless:true,args:['--host-resolver-rules=MAP *.local 127.0.0.1','--no-proxy-server','--ignore-certificate-errors'],...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
   const context=await browser.newContext({viewport:{width:1280,height:960},acceptDownloads:true}),page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
   const check=async(name,fn)=>{await fn();results.push(name);console.log('PASS',name);};
-  await page.goto(`http://127.0.0.1:${port}`);await page.locator('#login-password').fill('synthetic-password');await page.locator('#login-form button').click();await page.locator('#dashboard').waitFor({state:'visible'});await page.locator('#nav-configuration').click();await page.locator('#tab-pwa').click();await page.locator('#setup-os').selectOption('macos');await page.locator('#https-maintenance>summary').click();
+  await page.goto(`http://127.0.0.1:${port}`);await page.locator('#login-password').fill('synthetic-password');await page.locator('#login-form button').click();await page.locator('#dashboard').waitFor({state:'visible'});await showRoute(page,'bridge/app');await page.locator('#setup-os').selectOption('macos');await showRoute(page,'bridge/advanced/secure');
   await page.waitForFunction(()=>!document.getElementById('https-submit').disabled);
   await check('unchecked one-operation UTC draft survives a transient status failure',async()=>{
     assert.equal(await page.locator('#https-manual-clock').isChecked(),false);assert.equal(await page.locator('#https-reset-confirm').isChecked(),false);
@@ -48,16 +48,16 @@ try{
     assert.match(await page.locator('#https-support').textContent(),/Trust on this browser has not been verified/);
     assert.match(await page.locator('#https-issued').textContent(),/not NTP proof/);assert.match(await page.locator('#https-fingerprint').textContent(),/^([a-f0-9]{2}:){31}[a-f0-9]{2}$/);
     assert.match(await page.locator('#https-ca-expiry').textContent(),/^20/);assert.match(await page.locator('#https-leaf-expiry').textContent(),/^20/);
+    await showRoute(page,'bridge/app');
     const download=page.waitForEvent('download');await page.locator('#https-download').click();const file=await download;assert.equal(file.suggestedFilename(),'astro-bridge-ca.crt');assert.match(await readFile(await file.path(),'utf8'),/^-{5}BEGIN CERTIFICATE-{5}/);
     for(const os of ['ios','android','macos','windows','linux']){await page.locator('#setup-os').selectOption(os);assert.equal(await page.locator(`[data-setup-os="${os}"]`).isVisible(),true);}
     await page.locator('#setup-os').selectOption('ios');assert.equal(await page.locator('#https-profile').isVisible(),true);const stages=await page.locator('.ios-trust-steps h4').allTextContents();assert.deepEqual(stages,['Install the downloaded profile','Enable certificate trust after installation']);assert.match(await page.locator('.ios-trust-steps li').first().innerText(),/Downloaded Profile.*confirm installation/s);assert.equal(await page.locator('#https-download').isVisible(),false);
     for(const locale of ['en','fr','ja','de','es','it','pt-BR','zh-Hans','zh-Hant','ru']){await page.evaluate(locale=>BridgeI18n.setLocale(locale),locale);await page.setViewportSize({width:320,height:960});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,locale);}
     await page.evaluate(()=>BridgeI18n.setLocale('en'));
     assert.equal(await page.locator('#https-open').isVisible(),true);assert.equal(await page.locator('#https-recovery-public').isVisible(),false);
-    await page.locator('[data-help="https-info"]').click();assert.match(await page.locator('#https-guide').textContent(),/not independent proof/);assert.match(await page.locator('#https-guide').textContent(),/never bypass/);
-    await page.locator('#https-info [data-close-help]').click();await page.locator('#https-maintenance>summary').click();
+    await page.locator('#https-settings [data-help="https-info"]').click();assert.match(await page.locator('#https-guide').textContent(),/not independent proof/);assert.match(await page.locator('#https-guide').textContent(),/never bypass/);
+    await page.locator('#https-info [data-close-help]').click();
     await page.locator('#https-settings').screenshot({path:resolve(output,'guided-en.png')});
-    await page.locator('#https-maintenance>summary').click();
   });
   await check('notification category choices are visible and stable on temporary HTTPS in EN and FR mobile',async()=>{
     const address=await page.evaluate(async()=>(await(await fetch('/api/https')).json()).listener.url);
@@ -69,7 +69,7 @@ try{
       await view.goto(address+'/#configuration/pwa');await view.locator('#login-password').fill('synthetic-password');
       const loginReply=view.waitForResponse(r=>r.url().endsWith('/api/login'),{timeout:5000});await view.locator('#login-form button').click();
       assert.equal((await loginReply).status(),200);
-      await view.locator('#dashboard').waitFor({state:'visible',timeout:10000});
+      await view.locator('#dashboard').waitFor({state:'visible',timeout:10000});assert.equal(await view.evaluate(()=>location.hash),'#bridge/app');
       await view.locator('#push-category-boot').evaluate(e=>e.closest('details').open=true);
       assert.equal(await view.locator('#push-category-boot').isVisible(),true);
       assert.equal(await view.locator('[id^="push-category-"]').count(),8);
@@ -84,7 +84,7 @@ try{
     }finally{await secure.close();}
   });
   await check('disable and enable preserve identity; reset requires confirmation and clears private UI',async()=>{
-    const fingerprint=await page.locator('#https-fingerprint').textContent();
+    const fingerprint=await page.locator('#https-fingerprint').textContent();await showRoute(page,'bridge/advanced/secure');
     for(const action of ['disable','enable']){
       await page.locator('#https-action').selectOption(action);await page.locator('#https-password').fill('synthetic-password');await page.locator('#https-submit').click();
       await page.waitForFunction(ready=>document.getElementById('https-listener').textContent.includes(ready?'listener ready':'listener unavailable'),action==='enable');
@@ -92,9 +92,9 @@ try{
     }
     await page.evaluate(()=>BridgeI18n.setLocale('fr'));await page.waitForFunction(()=>document.documentElement.lang==='fr');
     for(const width of [320,375,768]){await page.setViewportSize({width,height:960});await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
-    await page.setViewportSize({width:375,height:960});await page.locator('#https-settings').scrollIntoViewIfNeeded();await page.evaluate(()=>document.getElementById('https-settings').scrollIntoView({block:'start'}));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.screenshot({path:resolve(output,'guided-fr-375.png'),fullPage:false});
-    await page.locator('[data-help="https-info"]').click();await page.locator('#https-guide').scrollIntoViewIfNeeded();await page.screenshot({path:resolve(output,'trust-fr-375.png'),fullPage:false});
-    await page.locator('#https-info [data-close-help]').click();await page.evaluate(()=>BridgeI18n.setLocale('en'));await page.locator('#https-action').selectOption('reset');await page.locator('#https-password').fill('synthetic-password');
+    await page.setViewportSize({width:375,height:960});await showRoute(page,'bridge/app');await page.locator('#https-settings').scrollIntoViewIfNeeded();await page.evaluate(()=>document.getElementById('https-settings').scrollIntoView({block:'start'}));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.screenshot({path:resolve(output,'guided-fr-375.png'),fullPage:false});
+    await page.locator('#https-settings [data-help="https-info"]').click();await page.locator('#https-guide').scrollIntoViewIfNeeded();await page.screenshot({path:resolve(output,'trust-fr-375.png'),fullPage:false});
+    await page.locator('#https-info [data-close-help]').click();await page.evaluate(()=>BridgeI18n.setLocale('en'));await showRoute(page,'bridge/advanced/secure');await page.locator('#https-action').selectOption('reset');await page.locator('#https-password').fill('synthetic-password');
     assert.equal(await page.locator('#https-reset-confirm').isChecked(),false);await page.locator('#https-reset-confirm').check();await page.locator('#https-submit').click();assert.equal(await page.locator('#https-reset-confirm').isChecked(),false);
     await page.waitForFunction(()=>document.getElementById('https-identity').textContent==='Not configured');
     await clickUserControl(page, '#logout');await page.locator('#login').waitFor({state:'visible'});assert.ok(!(await page.content()).includes(fingerprint));assert.equal(await page.locator('#https-password').inputValue(),'');

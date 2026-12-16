@@ -2,6 +2,12 @@
 
 All notable changes to Astro Bridge Implementations. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.4.0 — 2026-12-16
+
+- Images, Docker and Setup carry Core 1.4.0 (the five-space web interface, administrator sessions kept across restarts, hotspot fixes after an adapter role change and at boot).
+- Raspberry Pi 5 image: `conntrack-tools` and its libraries, so the link activity of instrument sessions is measured. A Pi 5 updated through the application alone keeps blind link telemetry (`CONNTRACK_UNAVAILABLE`) until its card is written with the 1.4.0 image. The 1.4.0 Pi 5 image itself is not yet verified on hardware.
+- Raspberry Pi 5 image: Alpine 3.24 security and bug fix updates for Python 3.14.11, D-Bus 1.16.6, SQLite 3.54.1, libffi, liblzma and libseccomp.
+
 ## 1.3.0 — 2026-12-09
 
 - Images, Docker and Setup carry Core 1.3.0 (SynScan stop on silence, on by default).
